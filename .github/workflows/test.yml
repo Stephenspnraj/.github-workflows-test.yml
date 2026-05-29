@@ -1,0 +1,10 @@
+name: metabase-reachability-test
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Try to reach Metabase
+        run: |
+          curl -s -o /dev/null -w "HTTP status: %{http_code}\n" \
+            "https://valmo-metabase.meeshogcp.in/api/public/card/60a77483-fe5d-48f0-bacd-6fbe0f6bd033/query/csv"
